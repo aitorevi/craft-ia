@@ -27,7 +27,7 @@ Un asistente de IA genera código distinto según quién le pregunte y cómo. cr
 
 - La capa más concreta gana sobre la más general.
 - **Excepción:** las reglas del núcleo con `nivel: obligatoria` no se pueden sobrescribir.
-- Si una capa sobrescribe una regla recomendada, cita su ID (por ejemplo, `Sobrescribe TEST-03: …`) para que quede trazado.
+- Si una capa sobrescribe una regla recomendada, cita su ID (por ejemplo, `Sobrescribe TESTING-03: …`) para que quede trazado.
 
 ### Confidencialidad
 

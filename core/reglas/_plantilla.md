@@ -1,5 +1,5 @@
 ---
-id: CAT-00
+id: CATEGORY-00
 titulo: Frase corta que resume la regla
 nivel: recomendada        # obligatoria | recomendada
 verificacion: [revision]  # linter | test | revision (una o varias)

@@ -13,6 +13,7 @@ craft-ia es el kit de referencia de la empresa para desarrollar con IA. Lee `REA
 - Lo específico de un lenguaje va en `stacks/<stack>/`.
 - Nunca añadas información de un colaborador concreto: nombres de clientes, dominio, código o datos.
 - Cada regla nueva sigue `core/reglas/_plantilla.md`. Un ID no se reutiliza nunca, aunque la regla se retire.
+- Las categorías de los IDs son palabras completas en inglés, sin abreviaturas (`TESTING-01`, no `TEST-01`).
 - Las skills y los packs citan las reglas por ID en lugar de repetirlas.
 - Mantén breve lo que se carga siempre; el detalle va en skills o en documentos enlazados.
 - Si cambias la estructura, actualiza el árbol de `README.md`.

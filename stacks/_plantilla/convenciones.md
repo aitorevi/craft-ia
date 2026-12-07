@@ -15,7 +15,7 @@ Cómo se aplican las reglas del núcleo en <stack>.
 
 | ID | Cómo se aplica en <stack> | Verificación | Ejemplo |
 |---|---|---|---|
-| `CAT-00` | | linter / test / revisión | `ejemplos/…` |
+| `CATEGORY-00` | | linter / test / revisión | `ejemplos/…` |
 
 ## Reglas propias del stack
 
