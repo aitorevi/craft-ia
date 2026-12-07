@@ -1,19 +1,20 @@
 # AGENTS.md
 
-Instrucciones para asistentes de IA que trabajen en este repositorio.
+Instructions for AI assistants working in this repository.
 
-## Qué es este repo
+## What this repository is
 
-craft-ia es el kit de referencia de la empresa para desarrollar con IA. Lee `README.md` para entender las capas y la estructura antes de hacer cambios.
+craft-ia is the company's reference kit for developing software with AI. Read `README.md` to understand the layers and the structure before making any changes.
 
-## Reglas para editar este repo
+## Rules for editing this repository
 
-- Escribe todo en español.
-- `core/` es agnóstico: no menciones lenguajes, frameworks, librerías ni herramientas. Los ejemplos van en pseudocódigo.
-- Lo específico de un lenguaje va en `stacks/<stack>/`.
-- Nunca añadas información de un colaborador concreto: nombres de clientes, dominio, código o datos.
-- Cada regla nueva sigue `core/reglas/_plantilla.md`. Un ID no se reutiliza nunca, aunque la regla se retire.
-- Las categorías de los IDs son palabras completas en inglés, sin abreviaturas (`TESTING-01`, no `TEST-01`).
-- Las skills y los packs citan las reglas por ID en lugar de repetirlas.
-- Mantén breve lo que se carga siempre; el detalle va en skills o en documentos enlazados.
-- Si cambias la estructura, actualiza el árbol de `README.md`.
+- Everything an AI reads (rules, skills, templates, conventions, examples and this file) is written in English. `README.md` files are documentation for people and are written in Spanish.
+- All file and folder names are in English.
+- `core/` is stack-agnostic: do not mention languages, frameworks, libraries or tools. Examples use pseudocode.
+- Anything specific to a language goes in `stacks/<stack>/`.
+- Never add information about a specific collaborator: client names, domain, code or data.
+- Every new rule follows `core/rules/_template.md`. An ID is never reused, even after its rule is retired.
+- Rule categories are full English words, never abbreviations (`TESTING-01`, not `TEST-01`).
+- Skills and stack packs refer to rules by ID instead of repeating them.
+- Keep what is always loaded short; details go in skills or linked documents.
+- If you change the structure, update the tree in `README.md`.

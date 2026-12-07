@@ -26,12 +26,18 @@ Un asistente de IA genera código distinto según quién le pregunte y cómo. cr
 ### Precedencia
 
 - La capa más concreta gana sobre la más general.
-- **Excepción:** las reglas del núcleo con `nivel: obligatoria` no se pueden sobrescribir.
-- Si una capa sobrescribe una regla recomendada, cita su ID (por ejemplo, `Sobrescribe TESTING-03: …`) para que quede trazado.
+- **Excepción:** las reglas del núcleo con `level: mandatory` no se pueden sobrescribir.
+- Si una capa sobrescribe una regla recomendada, cita su ID (por ejemplo, `Overrides TESTING-03: …`) para que quede trazado.
 
 ### Confidencialidad
 
-Nada específico de un colaborador entra en este repo. Las capas 3 y 4 viven siempre en el repo del colaborador, a partir de las plantillas de `plantillas/`.
+Nada específico de un colaborador entra en este repo. Las capas 3 y 4 viven siempre en el repo del colaborador, a partir de las plantillas de `templates/`.
+
+## Idioma
+
+- Todo lo que lee la IA está en **inglés**: reglas, skills, plantillas, convenciones, ejemplos y `AGENTS.md`.
+- Los nombres de ficheros y carpetas, también en inglés.
+- Los `README.md` son documentación para personas y están en **español**.
 
 ## Estructura
 
@@ -39,20 +45,20 @@ Nada específico de un colaborador entra en este repo. Las capas 3 y 4 viven sie
 craft-ia/
 ├── AGENTS.md                 # instrucciones para la IA que trabaje en este repo
 ├── core/                     # capa 1: agnóstica
-│   ├── principios.md
-│   ├── reglas/
-│   │   ├── README.md         # formato, IDs y categorías
-│   │   └── _plantilla.md
+│   ├── principles.md
+│   ├── rules/
+│   │   ├── README.md         # formato, IDs, categorías e índice
+│   │   └── _template.md
 │   └── skills/
 ├── stacks/                   # capa 2: un pack por lenguaje
-│   └── _plantilla/
-│       ├── convenciones.md
-│       ├── ejemplos/
+│   └── _template/
+│       ├── conventions.md
+│       ├── examples/
 │       └── enforcement/
-├── plantillas/               # capas 3 y 4: se copian al repo del colaborador
-│   ├── colaborador/
-│   └── repo/
-└── adaptadores/              # generan los ficheros que lee cada herramienta
+├── templates/                # capas 3 y 4: se copian al repo del colaborador
+│   ├── collaborator/
+│   └── repository/
+└── adapters/                 # generan los ficheros que lee cada herramienta
 ```
 
 ## Principios de diseño del kit
