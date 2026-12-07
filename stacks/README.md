@@ -1,0 +1,15 @@
+# Packs por stack
+
+Un pack traduce las reglas del núcleo a un lenguaje o stack concreto. Son opcionales: un colaborador cuyo stack no tiene pack trabaja solo con el núcleo hasta que se crea el suyo.
+
+Para crear uno, copia `_plantilla/` a `stacks/<stack>/` (por ejemplo `dotnet`, `java` o `typescript`).
+
+## Contenido
+
+- `convenciones.md`: cada ID del núcleo y cómo se aplica en el stack, más los comandos de compilar, testear, formatear y lint.
+- `ejemplos/`: código real y canónico que la IA debe imitar.
+- `enforcement/`: configuración de linters, formateadores y tests de arquitectura que verifican las reglas.
+
+## Reglas propias del stack
+
+Un pack puede añadir reglas que solo tienen sentido en su lenguaje. Usan el mismo formato que las del núcleo, con el nombre del stack como prefijo del ID (por ejemplo `DOTNET-01`).

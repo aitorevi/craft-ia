@@ -1,0 +1,76 @@
+# craft-ia
+
+Kit de referencia de la empresa para desarrollar software con IA.
+
+Recoge cómo programamos (código limpio, tests, gestión de errores, arquitectura) en un formato que entienden los asistentes de IA (Copilot, Claude, Codex, Cursor, Junie…), tanto desde la CLI como desde cualquier IDE.
+
+No depende de ningún lenguaje ni herramienta: el núcleo define **qué** acordamos y los packs de cada stack definen **cómo** se aplica.
+
+## Por qué
+
+Un asistente de IA genera código distinto según quién le pregunte y cómo. craft-ia busca que el resultado sea consistente entre personas, herramientas y colaboradores, combinando tres cosas:
+
+- **Instrucciones** que la IA lee siempre: convenciones y reglas.
+- **Skills** que la IA carga cuando las necesita: flujos de trabajo con ejemplos.
+- **Verificación automática** (linters, tests de arquitectura, CI) para lo que no puede depender de que la IA "se porte bien".
+
+## Capas
+
+| Capa | Dónde vive | Qué contiene |
+|---|---|---|
+| 1. Núcleo | este repo, `core/` | Principios, catálogo de reglas y skills agnósticas |
+| 2. Stack | este repo, `stacks/<stack>/` | Cómo se aplica cada regla en un lenguaje: formato, ejemplos y linters |
+| 3. Colaborador | repo del colaborador | Convenciones propias, glosario del dominio y restricciones |
+| 4. Repo | cada repositorio | Comandos, mapa de la arquitectura y particularidades |
+
+### Precedencia
+
+- La capa más concreta gana sobre la más general.
+- **Excepción:** las reglas del núcleo con `nivel: obligatoria` no se pueden sobrescribir.
+- Si una capa sobrescribe una regla recomendada, cita su ID (por ejemplo, `Sobrescribe TEST-03: …`) para que quede trazado.
+
+### Confidencialidad
+
+Nada específico de un colaborador entra en este repo. Las capas 3 y 4 viven siempre en el repo del colaborador, a partir de las plantillas de `plantillas/`.
+
+## Estructura
+
+```
+craft-ia/
+├── AGENTS.md                 # instrucciones para la IA que trabaje en este repo
+├── core/                     # capa 1: agnóstica
+│   ├── principios.md
+│   ├── reglas/
+│   │   ├── README.md         # formato, IDs y categorías
+│   │   └── _plantilla.md
+│   └── skills/
+├── stacks/                   # capa 2: un pack por lenguaje
+│   └── _plantilla/
+│       ├── convenciones.md
+│       ├── ejemplos/
+│       └── enforcement/
+├── plantillas/               # capas 3 y 4: se copian al repo del colaborador
+│   ├── colaborador/
+│   └── repo/
+└── adaptadores/              # generan los ficheros que lee cada herramienta
+```
+
+## Principios de diseño del kit
+
+1. **Núcleo agnóstico.** El núcleo no menciona lenguajes, frameworks ni herramientas. Los ejemplos van en pseudocódigo.
+2. **Reglas comprobables.** Cada regla se puede verificar, con una herramienta o en revisión. Si una máquina puede comprobarla, no se deja solo en texto.
+3. **Ejemplos antes que prosa.** La IA imita mejor un buen ejemplo que una descripción.
+4. **Una fuente, muchos formatos.** Los ficheros que lee cada herramienta (`AGENTS.md`, `copilot-instructions.md`…) se generan desde aquí y no se editan a mano.
+5. **Breve lo que se carga siempre.** Lo que la IA lee en cada conversación debe ser corto; el detalle va en skills y documentos que se cargan bajo demanda.
+
+## Estado
+
+En construcción.
+
+- [x] Estructura base y formato de reglas
+- [ ] Catálogo de reglas del núcleo
+- [ ] Principios
+- [ ] Skills agnósticas
+- [ ] Primer pack de stack
+- [ ] Adaptadores y sincronización con los repos
+- [ ] Gobierno: mantenimiento, propuestas de cambio y versionado
