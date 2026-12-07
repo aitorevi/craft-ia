@@ -68,7 +68,7 @@ craft-ia/
 En construcción.
 
 - [x] Estructura base y formato de reglas
-- [ ] Catálogo de reglas del núcleo
+- [x] Catálogo de reglas del núcleo (primera versión, por afinar)
 - [ ] Principios
 - [ ] Skills agnósticas
 - [ ] Primer pack de stack
