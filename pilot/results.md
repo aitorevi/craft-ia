@@ -10,7 +10,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 |---|---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 3 | Copilot CLI | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 6 | Gemini Code Assist · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -54,7 +54,8 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 6. **A veces hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos: en VS Code creó cinco y en Rider, con el mismo modelo, uno solo. No depende del IDE: el mismo modelo no siempre hace lo mismo. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
 7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio. En Rider no llegó a pasar, porque ningún test falló.
 
-8. **Mismo modelo y misma skill dan casi el mismo resultado en IDEs distintos.** En C3, Copilot con Claude Opus 5.5 generó en Rider y en VS Code prácticamente los mismos 8 tests: mismos casos, mismos nombres salvo matices, misma estructura y el mismo test sin condición en el nombre ("rounds… to two decimals"). Es la señal de consistencia que buscamos con el kit.
+8. **Mismo modelo y misma skill dan casi el mismo resultado en IDEs distintos.** En C3, Copilot con Claude Opus 5.5 generó en Rider y en VS Code prácticamente los mismos 8 tests: mismos casos, mismos nombres salvo matices, misma estructura y el mismo test sin condición en el nombre ("rounds… to two decimals"). Es la señal de consistencia que buscamos con el kit. Copilot CLI generó también los mismos 8 casos.
+9. **La línea fija del `AGENTS.md` hace que la IA abra la skill.** En C3, Copilot CLI empezó diciendo "Primero cargo la skill de testing, como exige AGENTS.md". Confirma la decisión 0010: la línea que dice cuándo usar la skill funciona.
 
 ## Mejoras pendientes para la skill
 
@@ -84,4 +85,6 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 2 | C4 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | 8 tests en `test/price.test.js`, todos en verde con `npm test`. Nombres con comportamiento y condición (uno, "rounds the final price to two decimals", sin condición), un comportamiento por test y preparar/actuar/comprobar separados |
 | 2026-12-08 | 3 | C1 | ✅ | | | Copilot CLI, instalado con Homebrew |
 | 2026-12-08 | 3 | C2 | ✅ | | | Aparece `testing` (origen "Repository") junto a tres skills integradas. El comando `/skills` muestra el origen de cada skill, útil para diagnosticar. No aparecen las skills personales del usuario |
+| 2026-12-08 | 3 | C3 | ✅ | | | Abre la skill sin pedírselo y lo justifica por el `AGENTS.md` (hallazgo 9). El fichero de test empieza por el comentario de control. El código `CRAFT-IA-SKILL-OK-3M8` no se ve porque Copilot CLI resume los pasos |
+| 2026-12-08 | 3 | C4 | ✅ | | | 8 tests, comprobados aparte: pasan los 8. Mismos casos que en Rider y VS Code. Detalles menores: el test de importe negativo junta actuar y comprobar en una línea, y el de redondeo (10.55 → 9.5) depende de cómo redondea la coma flotante |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
