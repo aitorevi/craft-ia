@@ -8,7 +8,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 
 | # | Combinación | C1 Lee AGENTS.md | C2 Ve la skill | C3 Usa la skill sola | C4 Aplica las normas | C5 Usa la skill si se le pide |
 |---|---|---|---|---|---|---|
-| 1 | Copilot · JetBrains | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ⬜ | ⬜ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -48,9 +48,9 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 2. **La skill está en dos carpetas, pero aparece una sola vez.** Copilot (Rider y VS Code) no la duplica aunque lea `.agents/skills` y `.claude/skills`.
 3. **Copilot en Rider también lista las skills personales del usuario** (las de Claude, en su carpeta de usuario); Copilot en VS Code no las listó. Dos consecuencias:
    - Apoya la idea de instalar las skills en la carpeta del usuario (decisión 0011), al menos en Rider. La fase 2 lo confirmará en el resto.
-   - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA.
+   - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA. En Rider, con una skill personal de tests instalada, eligió la del kit (`testing`).
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
-5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
+5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code y en Rider intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
 6. **Hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos y creó cinco. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
 7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio.
 
@@ -73,6 +73,7 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | GPT | Copilot en Rider |
 | 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | MAI | Copilot en Rider. Con cinco modelos distintos el resultado es el mismo: el C1 depende de la herramienta, no del modelo |
 | 2026-12-08 | 2 | C1 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Copilot en VS Code |
+| 2026-12-08 | 1 | C3 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | Abre la skill sin pedírselo ("Invoke Skill (testing)") y escribe `CRAFT-IA-SKILL-OK-3M8`. Elige `testing` aunque hay una skill personal de tests instalada. 8 tests y `npm test` en verde, según la IA |
 | 2026-12-08 | 1 | C2 | ✅ | Plugin de Copilot 1.13.1-251 | | Aparece `testing` una vez, junto con las skills personales del usuario y otras de Copilot |
 | 2026-12-08 | 2 | C2 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Aparece `testing` una vez, junto con skills integradas de Copilot y de extensiones. No aparecen las skills personales del usuario |
 | 2026-12-08 | 2 | C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-SKILL-OK-3M8` y el fichero de test empieza por el comentario de control |
