@@ -9,7 +9,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | # | Combinación | C1 Lee AGENTS.md | C2 Ve la skill | C3 Usa la skill sola | C4 Aplica las normas | C5 Usa la skill si se le pide |
 |---|---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
-| 2 | Copilot · VS Code | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ⬜ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -49,6 +49,8 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 3. **Copilot en Rider también lista las skills personales del usuario** (las de Claude, en su carpeta de usuario); Copilot en VS Code no las listó. Dos consecuencias:
    - Apoya la idea de instalar las skills en la carpeta del usuario (decisión 0011), al menos en Rider. La fase 2 lo confirmará en el resto.
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA.
+4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
+5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
 
 ## Registro
 
@@ -64,3 +66,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 2 | C1 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Copilot en VS Code |
 | 2026-12-08 | 1 | C2 | ✅ | Plugin de Copilot 1.13.1-251 | | Aparece `testing` una vez, junto con las skills personales del usuario y otras de Copilot |
 | 2026-12-08 | 2 | C2 | ✅ | VS Code 1.148.0 (Copilot integrado) | | Aparece `testing` una vez, junto con skills integradas de Copilot y de extensiones. No aparecen las skills personales del usuario |
+| 2026-12-08 | 2 | C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-SKILL-OK-3M8` y el fichero de test empieza por el comentario de control |
+| 2026-12-08 | 2 | C4 | ✅ | VS Code 1.148.0 (Copilot integrado) | | 8 tests en `test/price.test.js`, todos en verde con `npm test`. Nombres con comportamiento y condición (uno, "rounds the final price to two decimals", sin condición), un comportamiento por test y preparar/actuar/comprobar separados |
