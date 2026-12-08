@@ -28,22 +28,23 @@ Revisado en diciembre de 2026. Las herramientas cambian rápido: revisa esta tab
 | `.claude/skills/<skill>/SKILL.md` | Claude Code y Copilot | Necesaria para Claude Code |
 | `.gemini/skills/`, `.junie/skills/`, `.github/skills/` | Gemini CLI, Junie y Copilot, respectivamente | Propias de cada herramienta; no hacen falta si se usan las dos anteriores |
 
-Con las skills en `.agents/skills` y `.claude/skills` (o sus equivalentes en la carpeta del usuario, `~/.agents/skills` y `~/.claude/skills`) las ven todas las herramientas de la tabla.
+Con las skills en `.agents/skills` y `.claude/skills` las ven todas las herramientas de la tabla. Es la alternativa cuando no se puede usar el plugin activado por proyecto (decisión 0014). Las skills del kit no se instalan en la carpeta del usuario, porque condicionarían todos sus repos.
 
 ### Casos por verificar
 
 - **Gemini Code Assist en JetBrains (IntelliJ, Rider…):** su modo agente no usa Gemini CLI por debajo, así que no está claro qué ficheros de contexto y qué skills lee. Hay que probarlo. Alternativa: usar Gemini CLI desde el terminal del IDE.
-- **Skills en Copilot para JetBrains:** llegaron en preview en febrero de 2026 y hay que activarlas en los ajustes del agente.
+- **Skills en Copilot para JetBrains:** llegaron en preview en febrero de 2026 y hay que activarlas en los ajustes del agente. En la prueba funcionaron (fase 1).
+- **Plugins activados por proyecto en Copilot para JetBrains:** no aparece en la documentación de la activación por repositorio. Se comprueba en la fase 2.
 
 ## Plugins
 
-Cada herramienta tiene su forma de empaquetar e instalar skills:
+Cada herramienta tiene su forma de empaquetar un plugin y de activarlo solo en un proyecto:
 
-| Herramienta | Mecanismo |
-|---|---|
-| Claude Code | Plugins desde un marketplace (un repo de GitHub vale) |
-| Copilot | Plugins con un formato casi igual al de Claude Code: CLI, VS Code y JetBrains (desde julio de 2026) |
-| Gemini CLI | Extensiones de Gemini CLI, o `gemini skills link` para enlazar una carpeta de skills |
-| Resto | Copiar las skills a `~/.agents/skills` |
+| Herramienta | Empaquetado | Activación por proyecto |
+|---|---|---|
+| Claude Code | `.claude-plugin/` (plugin y marketplace; un repo de GitHub vale como marketplace) | `.claude/settings.json`, con `extraKnownMarketplaces` y `enabledPlugins`. Cada persona lo instala una vez por clon con `claude plugin install <plugin>@<marketplace> --scope project` |
+| Copilot | `.github/plugin/`, con un formato casi igual al de Claude Code | `.github/copilot/settings.json`. Documentado para VS Code, Copilot CLI y la app de Copilot; en JetBrains, por comprobar |
+| Gemini CLI | Extensiones de Gemini CLI | Por estudiar (Gemini en pausa, decisión 0013) |
+| Resto | — | Copiar las skills al repo (`.agents/skills`) |
 
-Enfoque elegido: un plugin de la empresa con las normas y las skills comunes, y en cada repo solo lo mínimo (un `AGENTS.md` corto con lo propio del colaborador y las normas obligatorias, más la configuración de los linters). Para las herramientas sin plugin, un script de instalación copia las skills a la carpeta del usuario.
+Enfoque elegido (decisión 0014): un único plugin de empresa, activado por proyecto con el fichero de ajustes de cada herramienta. Nada del kit se instala a nivel de usuario. En cada repo, además, lo mínimo: un `AGENTS.md` corto con lo propio del colaborador y las normas obligatorias, un `CLAUDE.md` que lo importa y la configuración de los linters.

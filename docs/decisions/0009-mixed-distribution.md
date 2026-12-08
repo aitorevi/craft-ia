@@ -1,6 +1,6 @@
 # 0009. Distribución mixta: plugin de empresa y lo mínimo en cada repo
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. Matizada por 0014: el plugin se activa por proyecto, no se instala por persona
 - **Fecha:** 2026-12-08
 
 ## Contexto

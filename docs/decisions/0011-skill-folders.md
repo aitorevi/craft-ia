@@ -1,6 +1,6 @@
 # 0011. Skills en `.agents/skills` y `.claude/skills`
 
-- **Estado:** Propuesta (se confirmará con la prueba de 0012)
+- **Estado:** Sustituida por 0014
 - **Fecha:** 2026-12-08
 
 ## Contexto

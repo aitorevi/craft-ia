@@ -70,8 +70,8 @@ Cada check va en una conversación nueva para que lo que la IA cargó en uno no 
 ## Fases siguientes
 
 - **Fase 1b (opcional):** borra del `AGENTS.md` de prueba la línea `Before writing or changing tests, use the testing skill.` y repite C3. Sirve para saber si la línea fija ayuda de verdad (decisión [0010](../docs/decisions/0010-rules-as-skills.md)).
-- **Fase 2: skills en la carpeta del usuario** (decisión [0011](../docs/decisions/0011-skill-folders.md)). Borra `.agents/` y `.claude/` del proyecto de prueba, copia la carpeta `testing` a `~/.agents/skills/` y a `~/.claude/skills/`, y repite C2, C3 y C5. Al terminar, borra esas dos copias para que no afecten a tus proyectos.
-- **Fase 3: plugin.** Cuando exista el plugin de la empresa.
+- **Fase 2: plugin activado por proyecto** (decisión [0014](../docs/decisions/0014-project-scoped-plugin.md)). Las skills salen del proyecto de prueba y llegan a través de un plugin de prueba, que se activa solo en ese proyecto con el fichero de ajustes de cada herramienta. Se repiten C2, C3 y C5. Se prepara en un paso aparte.
+- **Fase 3: el plugin real de la empresa**, cuando exista.
 - **Fase 4: proyecto real.** Un repo de un colaborador con una tarea real.
 
 ## Qué hacer con los resultados
@@ -79,4 +79,4 @@ Cada check va en una conversación nueva para que lo que la IA cargó en uno no 
 - **Si falla C1:** prueba con el fichero propio de esa herramienta (`.github/copilot-instructions.md`, `GEMINI.md`…) y apúntalo en [`adapters/README.md`](../adapters/README.md).
 - **Si falla C2:** la herramienta no encuentra la skill en esa carpeta. Busca en su documentación dónde las lee.
 - **Si falla C3 pero funciona C5:** la skill está, pero la IA no la usa sola. Prueba a mejorar la descripción de la skill o a reforzar la línea fija.
-- **Al terminar:** actualiza el estado de la decisión 0011 y, si algo cambia, escribe una decisión nueva.
+- **Al terminar:** actualiza el estado de la decisión 0014 y, si algo cambia, escribe una decisión nueva.

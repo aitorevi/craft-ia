@@ -28,7 +28,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 6 | Gemini Code Assist · VS Code | ⏸️ |
 | 7 | Gemini Code Assist · JetBrains | ⏸️ |
 
-## Fase 2: skills en la carpeta del usuario
+## Fase 2: plugin activado por proyecto (decisión 0014)
 
 | # | Combinación | C2 Ve la skill | C3 Usa la skill sola | C5 Usa la skill si se le pide |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 1. **Leer el `AGENTS.md` depende de la herramienta, no del modelo.** En Copilot para Rider, el C1 funciona igual con cinco modelos distintos.
 2. **La skill está en dos carpetas, pero aparece una sola vez.** Ni Copilot (Rider, VS Code y CLI) ni Claude Code la duplican.
 3. **Copilot en Rider y Claude Code también listan las skills personales del usuario**: las de su cuenta de claude.ai, que Claude Code sincroniza ("claude.ai sync"). Copilot en VS Code y Copilot CLI no las listaron. Dos consecuencias:
-   - Apoya la idea de instalar las skills en la carpeta del usuario (decisión 0011), al menos en Rider. La fase 2 lo confirmará en el resto.
+   - Muestra que lo instalado a nivel de usuario llega a todos los proyectos. Por eso se descartó instalar el kit en la carpeta del usuario (decisión 0014).
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA. En Rider, con una skill personal de tests instalada, eligió la del kit (`testing`).
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
 5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code y en Rider intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
