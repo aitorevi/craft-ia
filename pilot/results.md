@@ -2,7 +2,7 @@
 
 Qué está probado y qué no. El plan y los checks están en [`README.md`](README.md).
 
-**Leyenda:** ⬜ sin probar · ✅ funciona · ⚠️ funciona a medias · ❌ no funciona · ➖ no aplica
+**Leyenda:** ⬜ sin probar · ✅ funciona · ⚠️ funciona a medias · ❌ no funciona · ⏸️ bloqueado (no se puede probar todavía) · ➖ no aplica
 
 ## Fase 1: skills dentro del proyecto
 
@@ -12,7 +12,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 4 | Claude Code | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 6 | Gemini Code Assist · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 7 | Gemini Code Assist · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
@@ -57,6 +57,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 9. **La línea fija del `AGENTS.md` hace que la IA abra la skill.** En C3, Copilot CLI empezó diciendo "Primero cargo la skill de testing, como exige AGENTS.md". Confirma la decisión 0010: la línea que dice cuándo usar la skill funciona.
 10. **Los plugins personales también actúan en cada conversación.** En Claude Code, un plugin de memoria instalado por el usuario se ejecutó antes de responder al C2. No solo las skills personales pueden influir: también los plugins y sus automatismos. Hay que tenerlo en cuenta al hablar de lo que hay instalado a nivel de usuario.
 11. **Una skill apenas ocupa contexto mientras no se usa.** En Claude Code, `/skills` muestra que `testing` cuesta unos 30 tokens: solo su nombre y su descripción. El cuerpo solo se carga cuando la IA la abre. Apoya agrupar las normas en skills (decisión 0010).
+12. **Gemini con cuenta de empresa necesita el proyecto de Google Cloud.** El inicio de sesión funciona, pero Gemini CLI no arranca hasta indicarle el ID del proyecto donde la empresa tiene las licencias (variable `GOOGLE_CLOUD_PROJECT`, por ejemplo en `~/.gemini/.env`). La guía de instalación del kit tiene que explicar este paso y de dónde sacar el ID.
 
 ## Mejoras pendientes para la skill
 
@@ -94,4 +95,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 4 | C3 | ✅ | | | Abre la skill sin pedírselo ("Skill(testing)") y escribe `CRAFT-IA-SKILL-OK-3M8`; el fichero empieza por el comentario de control. Elige `testing` aunque tiene una skill personal de tests sincronizada. 9 tests, en verde según la IA. El plugin de memoria personal se ejecutó otra vez |
 | 2026-12-08 | 4 | C4 | ✅ | | | 9 tests, comprobados aparte: pasan los 9. Nombres de negocio (dos sin condición explícita: el de redondeo y "rejects a negative amount"), un comportamiento por test y preparar/actuar/comprobar separados en todos, también en el de importe negativo |
 | 2026-12-08 | 4 | C5 | ✅ | | | Abre la skill ("Skill(testing)"), escribe el código de control y pone el comentario. Un solo test, como se pidió, con preparar/actuar/comprobar separados, y `npm test` en verde. El plugin de memoria personal se ejecutó dos veces |
+| 2026-12-08 | 5 | — | ⏸️ | | | Gemini CLI bloqueado: con la cuenta de la empresa pide `GOOGLE_CLOUD_PROJECT` y falta saber el ID del proyecto (hallazgo 12) |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
