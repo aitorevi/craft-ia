@@ -35,7 +35,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ |
 | 2 | Copilot · VS Code | ⬜ | ⬜ | ⬜ | ⬜ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ |
-| 4 | Claude Code | ✅ | ✅ | ✅ | ⬜ |
+| 4 | Claude Code | ✅ | ✅ | ✅ | ✅ |
 | 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 6 | Gemini Code Assist · VS Code | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 7 | Gemini Code Assist · JetBrains | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
@@ -59,6 +59,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 11. **Una skill apenas ocupa contexto mientras no se usa.** En Claude Code, `/skills` muestra que `testing` cuesta unos 30 tokens: solo su nombre y su descripción. El cuerpo solo se carga cuando la IA la abre. Apoya agrupar las normas en skills (decisión 0010).
 12. **Gemini con cuenta de empresa necesita el proyecto de Google Cloud.** El inicio de sesión funciona, pero Gemini CLI no arranca hasta indicarle el ID del proyecto donde la empresa tiene las licencias (variable `GOOGLE_CLOUD_PROJECT`, por ejemplo en `~/.gemini/.env`). La guía de instalación del kit tiene que explicar este paso y de dónde sacar el ID. Además, el usuario necesita una **licencia de Gemini Code Assist asignada** en ese proyecto: con el proyecto indicado pero sin licencia, el error es "You do not have a valid license of this product". Que la empresa use Gemini en otros productos no implica tener esa licencia. Tampoco sirve una cuenta personal como alternativa: desde el 18 de junio de 2026, Gemini CLI y las extensiones de IDE dejaron de atender el plan gratuito para particulares. Sin licencia de empresa, la única vía es una clave de API de pago por uso.
 13. **En Claude Code, el plugin activado por proyecto se instala solo al confiar en la carpeta.** En la fase 2 solo preguntó si se confiaba en la carpeta, y la skill del plugin apareció sin ejecutar `claude plugin install`, aunque la documentación dice que cada persona tiene que instalarlo una vez. Puede deberse a que el marketplace es un repo público. Conviene confirmarlo con otra persona o en otra máquina.
+14. **En Claude Code, el plugin activado por proyecto no sale de su proyecto.** En una carpeta sin el kit, `/skills` muestra las mismas skills que antes salvo la del plugin (15 en lugar de 16). Confirma la decisión 0014 en Claude Code: el kit solo actúa en los repos que lo activan.
 
 ## Mejoras pendientes para la skill
 
@@ -101,4 +102,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 4 | Fase 2 · C2 | ✅ | | | Aparece `craft-ia-pilot:testing`, "locked by plugin", unos 30 tokens. No hay skills del proyecto: la skill llega solo por el plugin. Solo preguntó si se confiaba en la carpeta; no hizo falta ejecutar `claude plugin install` (hallazgo 13) |
 | 2026-12-08 | 4 | Fase 2 · C3 | ✅ | | | Abre la skill del plugin sin pedírselo ("Skill(craft-ia-pilot:testing)"), escribe `CRAFT-IA-PLUGIN-OK-5K2` y pone el comentario del plugin. La línea del `AGENTS.md` dice `testing` y la IA la asocia con la skill del plugin. 9 tests, los mismos casos que en la fase 1. El plugin de memoria personal añadió una sección "Key Learnings" a la respuesta (hallazgo 10) |
 | 2026-12-08 | 4 | Fase 2 · C5 | ✅ | | | Abre la skill del plugin, escribe el código de control y pone el comentario. Crea un solo test y, en lugar de añadir más, ofrece hacerlo. El plugin de memoria personal recordaba la sesión anterior (hallazgo 10) |
+| 2026-12-08 | 4 | Fase 2 · C6 | ✅ | | | En `~/craft-ia-neutral`, `/skills` muestra 15 skills (las personales) y no aparece `craft-ia-pilot:testing` (hallazgo 14) |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
