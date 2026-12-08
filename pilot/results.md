@@ -35,7 +35,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ |
 | 2 | Copilot · VS Code | ⬜ | ⬜ | ⬜ | ⬜ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ |
-| 4 | Claude Code | ✅ | ⬜ | ⬜ | ⬜ |
+| 4 | Claude Code | ✅ | ✅ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 6 | Gemini Code Assist · VS Code | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 7 | Gemini Code Assist · JetBrains | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
@@ -99,4 +99,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 5 | — | ⏸️ | | | Gemini CLI bloqueado: con la cuenta de la empresa pide `GOOGLE_CLOUD_PROJECT`. Con el proyecto indicado, el error pasa a ser que el usuario no tiene licencia de Gemini Code Assist (hallazgo 12) |
 | 2026-12-08 | 5, 6, 7 | — | ⏸️ | | | Gemini en pausa hasta tener licencias de Gemini Code Assist (decisión 0013) |
 | 2026-12-08 | 4 | Fase 2 · C2 | ✅ | | | Aparece `craft-ia-pilot:testing`, "locked by plugin", unos 30 tokens. No hay skills del proyecto: la skill llega solo por el plugin. Solo preguntó si se confiaba en la carpeta; no hizo falta ejecutar `claude plugin install` (hallazgo 13) |
+| 2026-12-08 | 4 | Fase 2 · C3 | ✅ | | | Abre la skill del plugin sin pedírselo ("Skill(craft-ia-pilot:testing)"), escribe `CRAFT-IA-PLUGIN-OK-5K2` y pone el comentario del plugin. La línea del `AGENTS.md` dice `testing` y la IA la asocia con la skill del plugin. 9 tests, los mismos casos que en la fase 1. El plugin de memoria personal añadió una sección "Key Learnings" a la respuesta (hallazgo 10) |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
