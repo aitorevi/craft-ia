@@ -104,4 +104,6 @@ En construcción.
 - [ ] Plugin común `craft-ia-core`: skills agnósticas a partir del catálogo
 - [ ] Primer plugin de lenguaje (`craft-ia-<stack>`)
 - [ ] Ciclo de mejora: skill de feedback, plantilla de issue y casos de prueba (decisión 0015)
+- [ ] Skill de documentación en `craft-ia-core`, partiendo de la de Codely
+- [ ] Mapa de la arquitectura del `AGENTS.md` como árbol de directorios, como hace Codely
 - [ ] Gobierno: mantenimiento, propuestas de cambio y versionado
