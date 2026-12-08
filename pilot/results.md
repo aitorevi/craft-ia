@@ -32,7 +32,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 
 | # | Combinación | C2 Ve la skill | C3 Usa la skill sola | C5 Usa la skill si se le pide | C6 No aparece fuera del proyecto |
 |---|---|---|---|---|---|
-| 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ⬜ |
+| 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ❌ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ |
 | 4 | Claude Code | ✅ | ✅ | ✅ | ✅ |
@@ -61,6 +61,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 13. **En Claude Code, el plugin activado por proyecto se instala solo al confiar en la carpeta.** En la fase 2 solo preguntó si se confiaba en la carpeta, y la skill del plugin apareció sin ejecutar `claude plugin install`, aunque la documentación dice que cada persona tiene que instalarlo una vez. Puede deberse a que el marketplace es un repo público. Conviene confirmarlo con otra persona o en otra máquina.
 14. **En Claude Code, el plugin activado por proyecto no sale de su proyecto.** En una carpeta sin el kit, `/skills` muestra las mismas skills que antes salvo la del plugin (15 en lugar de 16). Confirma la decisión 0014 en Claude Code: el kit solo actúa en los repos que lo activan.
 15. **Copilot CLI no instala solo el plugin que activa el repo.** Con `.github/copilot/settings.json` en el proyecto, solo preguntó si se confiaba en la carpeta; ni `/skills` ni `/plugin` muestran el plugin, ni después de reiniciar. Coincide con lo que dicen los mantenedores de Copilot CLI: `enabledPlugins` en ese fichero no instala plugins automáticamente. Hay que instalarlo una vez, y comprobar después que no se activa en otros proyectos (C6). El fichero sí sirve para registrar el marketplace: `craft-ia` aparece en `/plugin` sin añadirlo a mano, y desde ahí se instala el plugin. **Una vez instalado, solo se activa en los proyectos que lo declaran:** en una carpeta sin el kit no aparece (C6), aunque `/plugin` lo marque como "User". Ese "User" indica dónde está instalado, no dónde está activo. En `/plugin` se ve en la lista de instalados desde cualquier carpeta, pero solo está activado (✓, "1/3 enabled") en el proyecto que lo declara; fuera aparece desactivado (•, "0/3 enabled"). Según la referencia de la CLI, Copilot también lee `.claude/settings.json`: por comprobar si bastaría con un solo fichero de ajustes para las dos herramientas.
+16. **Copilot en Rider activa el plugin en todos los proyectos.** El plugin se instala una vez y lo comparten Copilot CLI, VS Code y Rider. La CLI y VS Code solo lo activan en los repos que lo declaran, pero Rider (plugin de Copilot 1.13.1-251) lo usa también en una carpeta sin el kit (C6). Es justo lo que la decisión 0014 quería evitar: en Rider, el kit influiría en todos los proyectos, incluidos los de otros colaboradores y lenguajes. Mientras siga así, en un ordenador donde se use Rider, instalar el plugin de Copilot hace que se active en todos los proyectos.
 
 ## Mejoras pendientes para la skill
 
@@ -116,4 +117,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 1 | Fase 2 · C2 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | Aparece `testing` sin instalar nada en Rider; el proyecto no tiene skills propias, así que debería venir del plugin instalado con Copilot CLI (se confirma en C3 con el código del plugin). Siguen saliendo las skills personales de la carpeta del usuario, salvo `tdd-dotnet`, que en Claude ahora es un plugin |
 | 2026-12-08 | 1 | Fase 2 · C3 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | El fichero de test empieza por `// craft-ia: testing skill applied (plugin)`: usa sin pedírsela la skill del plugin instalado con Copilot CLI. 9 tests, en verde según la IA |
 | 2026-12-08 | 1 | Fase 2 · C5 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | Escribe `CRAFT-IA-PLUGIN-OK-5K2` y el fichero empieza por el comentario del plugin. Un solo test, como se pidió, en verde |
+| 2026-12-08 | 1 | Fase 2 · C6 | ❌ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | En `~/craft-ia-neutral` aparece `testing`: Rider usa el plugin instalado aunque la carpeta no lo active (hallazgo 16) |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |

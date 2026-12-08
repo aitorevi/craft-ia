@@ -61,8 +61,8 @@ Se hace **una vez por persona y por repo**. Nada del kit se instala a nivel de u
 |---|---|
 | **Claude Code** | Abre el repo y acepta que confías en la carpeta. En la prueba, con eso bastó: el plugin se instaló solo. Compruébalo con `/skills`. Si no aparece, instálalo una vez en ese clon con `claude plugin install craft-ia-core@craft-ia --scope project`, y lo mismo con el plugin de cada lenguaje. |
 | **Copilot CLI** | Abre el repo y acepta que confías en la carpeta. El marketplace `craft-ia` ya aparece registrado por el fichero del repo, pero el plugin no se instala solo: la primera vez, instálalo desde `/plugin` (pestaña Marketplace) o con `/plugin install craft-ia-core@craft-ia`, y lo mismo con el de cada lenguaje. Se instala una vez para tu usuario, pero **solo se activa en los repos que lo declaran**. Compruébalo con `/skills`. |
-| **Copilot en VS Code** | *(Por confirmar en la fase 2.)* |
-| **Copilot en JetBrains (Rider…)** | *(Por confirmar en la fase 2.)* |
+| **Copilot en VS Code** | Comparte los plugins con Copilot CLI: si ya lo instalaste allí, no hay que hacer nada. Solo lo activa en los repos que lo declaran. |
+| **Copilot en JetBrains (Rider…)** | Ve el plugin instalado con Copilot CLI sin hacer nada más, pero **lo activa en todos los proyectos**, no solo en los que lo declaran (fase 2, hallazgo 16). Pendiente de decidir cómo se resuelve. |
 | **Gemini** | En pausa hasta tener licencias de Gemini Code Assist ([0013](decisions/0013-gemini-paused.md)). |
 
 Si alguna herramienta no activa los plugins con el fichero del repo, **no los instales a nivel de usuario** para salir del paso: la alternativa es copiar las skills al repo, en `.agents/skills` y `.claude/skills`.
