@@ -11,7 +11,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 4 | Claude Code | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| 4 | Claude Code | ✅ | ✅ | ✅ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 6 | Gemini Code Assist · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 7 | Gemini Code Assist · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -91,4 +91,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 3 | C5 | ✅ | Copilot CLI 1.0.122 | Claude Opus 5.5 | El fichero empieza por el comentario de control. Un solo test, como se pidió, con nombre de negocio. Detectó que la primera ejecución de `npm test` se adelantó a la creación del fichero y la repitió |
 | 2026-12-08 | 4 | C1 | ✅ | | | Claude Code. Lee el `AGENTS.md` a través del `CLAUDE.md` que lo importa (`@AGENTS.md`) |
 | 2026-12-08 | 4 | C2 | ✅ | | | Aparece `testing` una vez, con origen "project" y unos 30 tokens. También salen skills integradas, las personales del usuario ("claude.ai sync") y la de un plugin de memoria personal, que además se ejecutó antes de responder (hallazgos 10 y 11) |
+| 2026-12-08 | 4 | C3 | ✅ | | | Abre la skill sin pedírselo ("Skill(testing)") y escribe `CRAFT-IA-SKILL-OK-3M8`; el fichero empieza por el comentario de control. Elige `testing` aunque tiene una skill personal de tests sincronizada. 9 tests, en verde según la IA. El plugin de memoria personal se ejecutó otra vez |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
