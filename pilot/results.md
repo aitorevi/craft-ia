@@ -33,7 +33,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | # | Combinación | C2 Ve la skill | C3 Usa la skill sola | C5 Usa la skill si se le pide | C6 No aparece fuera del proyecto |
 |---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ⬜ |
+| 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ |
 | 4 | Claude Code | ✅ | ✅ | ✅ | ✅ |
 | 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
@@ -112,4 +112,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 2 | Fase 2 · C2 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Aparece `testing` sin instalar nada en VS Code: el proyecto no tiene skills propias, así que viene del plugin instalado antes con Copilot CLI. VS Code avisa de que usa "un nuevo agente de Copilot", compartido con la CLI. Se confirma en C3 con el código del plugin |
 | 2026-12-08 | 2 | Fase 2 · C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-PLUGIN-OK-5K2` y pone el comentario del plugin: confirma que la skill viene del plugin. Al abrir la carpeta solo preguntó si se confiaba en ella. 8 tests, los mismos casos que en el resto |
 | 2026-12-08 | 2 | Fase 2 · C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe `CRAFT-IA-PLUGIN-OK-5K2` y pone el comentario del plugin. Esta vez crea un solo test, como se pidió (en la fase 1 creó cinco: hallazgo 6) |
+| 2026-12-08 | 2 | Fase 2 · C6 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | En `~/craft-ia-neutral` la lista tiene las skills integradas y de extensiones, sin `testing`: el plugin no se activa fuera del proyecto |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
