@@ -59,7 +59,7 @@ Se hace **una vez por persona y por repo**. Nada del kit se instala a nivel de u
 
 | Herramienta | Qué hacer |
 |---|---|
-| **Claude Code** | Abre el repo y acepta que confías en la carpeta. Después, instala los plugins una vez en ese clon: `claude plugin install craft-ia-core@craft-ia --scope project`, y lo mismo con el plugin de cada lenguaje. Compruébalo con `/skills`. |
+| **Claude Code** | Abre el repo y acepta que confías en la carpeta. En la prueba, con eso bastó: el plugin se instaló solo. Compruébalo con `/skills`. Si no aparece, instálalo una vez en ese clon con `claude plugin install craft-ia-core@craft-ia --scope project`, y lo mismo con el plugin de cada lenguaje. |
 | **Copilot (VS Code y CLI)** | Se activa solo con `.github/copilot/settings.json`. Si te pregunta si confías en la carpeta o si instalas el marketplace, acepta. En la CLI, compruébalo con `/skills`. *(Por confirmar en la fase 2.)* |
 | **Copilot en JetBrains (Rider…)** | *(Por confirmar en la fase 2.)* |
 | **Gemini** | En pausa hasta tener licencias de Gemini Code Assist ([0013](decisions/0013-gemini-paused.md)). |

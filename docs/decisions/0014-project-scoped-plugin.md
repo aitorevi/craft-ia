@@ -36,7 +36,7 @@ Además, los colaboradores usan lenguajes distintos, y cada repo necesita las no
 
 - **Cada plugin lleva dos manifiestos.** Claude Code y Copilot usan formatos casi iguales, pero en carpetas distintas (`.claude-plugin/` y la raíz del plugin). Las skills son las mismas. Los dos `marketplace.json` de la raíz de craft-ia (`.claude-plugin/` y `.github/plugin/`) listan los mismos plugins.
 - **El script de instalación cambia de papel.** Ya no copia skills: las plantillas de `templates/repository/` traen los ficheros mínimos del repo, y el script queda como alternativa para las herramientas sin plugins por proyecto.
-- **En Claude Code, activar no es instalar.** Declarar el plugin en `.claude/settings.json` lo activa, pero cada persona tiene que instalarlo una vez por clon del repo con `claude plugin install <plugin>@craft-ia --scope project`.
+- **En Claude Code, activar puede no ser instalar.** Según la documentación, declarar el plugin en `.claude/settings.json` lo activa, pero cada persona tiene que instalarlo una vez por clon con `claude plugin install <plugin>@craft-ia --scope project`. En la fase 2 de la prueba bastó con confiar en la carpeta (hallazgo 13); queda por confirmar en otra máquina.
 - **Copilot en JetBrains está por confirmar.** La activación por repositorio está documentada para VS Code, Copilot CLI y la app de Copilot; hay que comprobar si Rider la respeta.
 - **Los plugins `craft-ia-core` y `craft-ia-<stack>` están por construir** a partir de `core/` y `stacks/`. De momento existen el catálogo de normas y un plugin de prueba.
 - Sustituye a la decisión 0011 y matiza la 0009: los plugins no se instalan por persona, se activan por proyecto.
