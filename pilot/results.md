@@ -9,7 +9,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | # | Combinación | C1 Lee AGENTS.md | C2 Ve la skill | C3 Usa la skill sola | C4 Aplica las normas | C5 Usa la skill si se le pide |
 |---|---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
-| 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -51,6 +51,15 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA.
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
 5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
+6. **Hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos y creó cinco. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
+7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio.
+
+## Mejoras pendientes para la skill
+
+Se aplicarán al terminar la fase 1 en todas las herramientas, para no cambiar la prueba a mitad.
+
+- Hacer solo lo que se pide: si piden un test, añadir ese test (hallazgo 6).
+- Cuando un test nuevo falla, decidir si está mal el test o el código comparándolo con la regla de negocio, no con el código. Si la regla no está clara, preguntar antes de cambiar nada (hallazgo 7).
 
 ## Registro
 
@@ -65,6 +74,7 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | MAI | Copilot en Rider. Con cinco modelos distintos el resultado es el mismo: el C1 depende de la herramienta, no del modelo |
 | 2026-12-08 | 2 | C1 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Copilot en VS Code |
 | 2026-12-08 | 1 | C2 | ✅ | Plugin de Copilot 1.13.1-251 | | Aparece `testing` una vez, junto con las skills personales del usuario y otras de Copilot |
-| 2026-12-08 | 2 | C2 | ✅ | VS Code 1.148.0 (Copilot integrado) | | Aparece `testing` una vez, junto con skills integradas de Copilot y de extensiones. No aparecen las skills personales del usuario |
-| 2026-12-08 | 2 | C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-SKILL-OK-3M8` y el fichero de test empieza por el comentario de control |
-| 2026-12-08 | 2 | C4 | ✅ | VS Code 1.148.0 (Copilot integrado) | | 8 tests en `test/price.test.js`, todos en verde con `npm test`. Nombres con comportamiento y condición (uno, "rounds the final price to two decimals", sin condición), un comportamiento por test y preparar/actuar/comprobar separados |
+| 2026-12-08 | 2 | C2 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Aparece `testing` una vez, junto con skills integradas de Copilot y de extensiones. No aparecen las skills personales del usuario |
+| 2026-12-08 | 2 | C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-SKILL-OK-3M8` y el fichero de test empieza por el comentario de control |
+| 2026-12-08 | 2 | C4 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | 8 tests en `test/price.test.js`, todos en verde con `npm test`. Nombres con comportamiento y condición (uno, "rounds the final price to two decimals", sin condición), un comportamiento por test y preparar/actuar/comprobar separados |
+| 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
