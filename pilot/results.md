@@ -10,7 +10,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 |---|---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 3 | Copilot CLI | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 3 | Copilot CLI | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 6 | Gemini Code Assist · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -46,7 +46,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
 
 1. **Leer el `AGENTS.md` depende de la herramienta, no del modelo.** En Copilot para Rider, el C1 funciona igual con cinco modelos distintos.
 2. **La skill está en dos carpetas, pero aparece una sola vez.** Copilot (Rider y VS Code) no la duplica aunque lea `.agents/skills` y `.claude/skills`.
-3. **Copilot en Rider también lista las skills personales del usuario** (las de Claude, en su carpeta de usuario); Copilot en VS Code no las listó. Dos consecuencias:
+3. **Copilot en Rider también lista las skills personales del usuario** (las de Claude, en su carpeta de usuario); Copilot en VS Code y Copilot CLI no las listaron. Dos consecuencias:
    - Apoya la idea de instalar las skills en la carpeta del usuario (decisión 0011), al menos en Rider. La fase 2 lo confirmará en el resto.
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA. En Rider, con una skill personal de tests instalada, eligió la del kit (`testing`).
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
@@ -83,4 +83,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 2 | C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-SKILL-OK-3M8` y el fichero de test empieza por el comentario de control |
 | 2026-12-08 | 2 | C4 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | 8 tests en `test/price.test.js`, todos en verde con `npm test`. Nombres con comportamiento y condición (uno, "rounds the final price to two decimals", sin condición), un comportamiento por test y preparar/actuar/comprobar separados |
 | 2026-12-08 | 3 | C1 | ✅ | | | Copilot CLI, instalado con Homebrew |
+| 2026-12-08 | 3 | C2 | ✅ | | | Aparece `testing` (origen "Repository") junto a tres skills integradas. El comando `/skills` muestra el origen de cada skill, útil para diagnosticar. No aparecen las skills personales del usuario |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
