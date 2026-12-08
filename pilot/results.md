@@ -8,8 +8,8 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 
 | # | Combinación | C1 Lee AGENTS.md | C2 Ve la skill | C3 Usa la skill sola | C4 Aplica las normas | C5 Usa la skill si se le pide |
 |---|---|---|---|---|---|---|
-| 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Copilot · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | Copilot · JetBrains | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 2 | Copilot · VS Code | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -46,4 +46,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 
 | Fecha | # | Check | Resultado | Versión de la herramienta | Modelo | Notas |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 2026-12-08 | 1 | C1 | ✅ | | | Copilot en Rider |
+| 2026-12-08 | 2 | C1 | ✅ | | | Copilot en VS Code |
