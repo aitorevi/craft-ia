@@ -87,7 +87,7 @@ En construcción.
 - [x] Estructura base y formato de reglas
 - [x] Catálogo de reglas del núcleo (primera versión, por afinar)
 - [x] Registro de decisiones
-- [ ] Prueba de compatibilidad con las herramientas (preparada en `pilot/`, pendiente de ejecutar)
+- [ ] Prueba de compatibilidad con las herramientas (`pilot/`): fase 1 completa con Copilot y Claude Code; Gemini en pausa (decisión 0013)
 - [ ] Principios
 - [ ] Skills agnósticas
 - [ ] Primer pack de stack

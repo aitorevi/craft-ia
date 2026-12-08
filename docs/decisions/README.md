@@ -23,7 +23,8 @@ Registro de las decisiones importantes del kit y de por qué se tomaron. Sirve p
 | [0009](0009-mixed-distribution.md) | Distribución mixta: plugin de empresa y lo mínimo en cada repo | Aceptada | 2026-12-08 |
 | [0010](0010-rules-as-skills.md) | Normas agrupadas en skills por categoría, con una línea fija que obliga a usarlas | Aceptada | 2026-12-08 |
 | [0011](0011-skill-folders.md) | Skills en `.agents/skills` y `.claude/skills` | Propuesta | 2026-12-08 |
-| [0012](0012-target-tools-and-pilot.md) | Herramientas objetivo y prueba previa | Aceptada | 2026-12-08 |
+| [0012](0012-target-tools-and-pilot.md) | Herramientas objetivo y prueba previa | Aceptada (Gemini en pausa por 0013) | 2026-12-08 |
+| [0013](0013-gemini-paused.md) | Gemini en pausa hasta tener licencias de Gemini Code Assist | Aceptada | 2026-12-08 |
 
 ## Pendiente de decidir
 
@@ -32,3 +33,4 @@ Registro de las decisiones importantes del kit y de por qué se tomaron. Sirve p
 - Revisión de las normas con el equipo: cuáles se quedan, cuáles cambian, cuáles se dividen y cuáles son obligatorias.
 - Contenido de los principios (`core/principles.md`).
 - Resultado de la prueba de 0012, que confirmará o cambiará 0011.
+- Retomar Gemini cuando haya licencias de Gemini Code Assist (0013).

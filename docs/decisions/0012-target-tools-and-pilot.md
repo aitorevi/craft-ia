@@ -1,6 +1,6 @@
 # 0012. Herramientas objetivo y prueba previa
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. La parte de Gemini está en pausa por la decisión 0013
 - **Fecha:** 2026-12-08
 
 ## Contexto
