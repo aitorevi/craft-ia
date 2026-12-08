@@ -34,7 +34,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 |---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ |
 | 2 | Copilot · VS Code | ⬜ | ⬜ | ⬜ | ⬜ |
-| 3 | Copilot CLI | ✅ | ✅ | ⬜ | ✅ |
+| 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ |
 | 4 | Claude Code | ✅ | ✅ | ✅ | ✅ |
 | 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 6 | Gemini Code Assist · VS Code | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
@@ -108,4 +108,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 3 | Fase 2 · C2 | ✅ | Copilot CLI 1.0.123 | | Tras instalarlo una vez: el marketplace `craft-ia` sí aparecía registrado (desde el fichero del repo), se instala `craft-ia-pilot` desde `/plugin` y `/skills` muestra `testing` como "Plugin-contributed". Ojo: tanto el marketplace como el plugin aparecen como "User" |
 | 2026-12-08 | 3 | Fase 2 · C6 | ✅ | Copilot CLI 1.0.123 | | En `~/craft-ia-neutral`, `/skills` muestra solo las tres integradas: el plugin instalado no se activa fuera del proyecto que lo declara (hallazgo 15) |
 | 2026-12-08 | 3 | Fase 2 · C3 | ✅ | Copilot CLI 1.0.123 | | El fichero de test empieza por `// craft-ia: testing skill applied (plugin)`: usó la skill del plugin sin pedírsela. 8 tests, los mismos casos que en la fase 1 (incluido el redondeo 10.55 → 9.5) |
+| 2026-12-08 | 3 | Fase 2 · C5 | ✅ | Copilot CLI 1.0.123 | | El fichero empieza por el comentario del plugin. Un solo test, como se pidió, con preparar/actuar/comprobar separados, y `npm test` en verde |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
