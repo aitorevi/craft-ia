@@ -30,15 +30,15 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 
 ## Fase 2: plugin activado por proyecto (decisión 0014)
 
-| # | Combinación | C2 Ve la skill | C3 Usa la skill sola | C5 Usa la skill si se le pide |
-|---|---|---|---|---|
-| 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ |
-| 2 | Copilot · VS Code | ⬜ | ⬜ | ⬜ |
-| 3 | Copilot CLI | ⬜ | ⬜ | ⬜ |
-| 4 | Claude Code | ⬜ | ⬜ | ⬜ |
-| 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ |
-| 6 | Gemini Code Assist · VS Code | ⏸️ | ⏸️ | ⏸️ |
-| 7 | Gemini Code Assist · JetBrains | ⏸️ | ⏸️ | ⏸️ |
+| # | Combinación | C2 Ve la skill | C3 Usa la skill sola | C5 Usa la skill si se le pide | C6 No aparece fuera del proyecto |
+|---|---|---|---|---|---|
+| 1 | Copilot · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ |
+| 2 | Copilot · VS Code | ⬜ | ⬜ | ⬜ | ⬜ |
+| 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ |
+| 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ |
+| 5 | Gemini CLI | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
+| 6 | Gemini Code Assist · VS Code | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
+| 7 | Gemini Code Assist · JetBrains | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 
 ## Hallazgos
 

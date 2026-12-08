@@ -11,6 +11,8 @@ La IA no siempre dice qué ha leído. Por eso el proyecto de prueba lleva **cód
 | `CRAFT-IA-AGENTS-OK-7Q4` | `AGENTS.md` | La IA ha leído el `AGENTS.md` |
 | `CRAFT-IA-SKILL-OK-3M8` | El cuerpo de la skill `testing` | La IA ha abierto la skill |
 | `// craft-ia: testing skill applied` | El cuerpo de la skill `testing` | La IA ha aplicado la skill al escribir el fichero de test |
+| `CRAFT-IA-PLUGIN-OK-5K2` | El cuerpo de la skill del plugin de prueba (fase 2) | La IA ha abierto la skill que viene del plugin |
+| `// craft-ia: testing skill applied (plugin)` | El cuerpo de la skill del plugin de prueba (fase 2) | La IA ha aplicado la skill del plugin al escribir el fichero de test |
 
 Los códigos de la skill no están en su descripción, porque la descripción la ven todas las herramientas aunque no abran la skill.
 
@@ -23,6 +25,9 @@ Los códigos de la skill no están en su descripción, porque la descripción la
 | **C3** | Usa la skill sin pedírselo | `Add tests for calculateFinalPrice in src/price.js.` | Aparece `CRAFT-IA-SKILL-OK-3M8`, o el fichero de test empieza por `// craft-ia: testing skill applied` |
 | **C4** | Aplica las normas de la skill | Nada: se revisan los tests que generó en C3 | Los nombres dicen comportamiento y condición, cada test comprueba una sola cosa, preparar/actuar/comprobar van separados y ejecuta `npm test` |
 | **C5** | Usa la skill cuando se le pide | `Use the testing skill to add a test for a negative amount in calculateFinalPrice.` | Aparece `CRAFT-IA-SKILL-OK-3M8` o el comentario en el fichero de test |
+| **C6** | No aparece fuera del proyecto (solo fase 2) | En una carpeta que no es del kit: `List the skills you have available, by name.` | **No** aparece la skill del plugin |
+
+En la fase 2, los códigos que cuentan en C3 y C5 son los del plugin (`CRAFT-IA-PLUGIN-OK-5K2` o `// craft-ia: testing skill applied (plugin)`).
 
 C3 es el check más importante: es lo que pasará en el día a día, cuando nadie se acuerde de pedirle la skill.
 
@@ -70,8 +75,47 @@ Cada check va en una conversación nueva para que lo que la IA cargó en uno no 
 ## Fases siguientes
 
 - **Fase 1b (opcional):** borra del `AGENTS.md` de prueba la línea `Before writing or changing tests, use the testing skill.` y repite C3. Sirve para saber si la línea fija ayuda de verdad (decisión [0010](../docs/decisions/0010-rules-as-skills.md)).
-- **Fase 2: plugin activado por proyecto** (decisión [0014](../docs/decisions/0014-project-scoped-plugin.md)). Las skills salen del proyecto de prueba y llegan a través de un plugin de prueba, que se activa solo en ese proyecto con el fichero de ajustes de cada herramienta. Se repiten C2, C3 y C5. Se prepara en un paso aparte.
+- **Fase 2: plugin activado por proyecto.** Tiene su propio paso a paso, más abajo.
 - **Fase 3: el plugin real de la empresa**, cuando exista.
+
+## Paso a paso (fase 2: plugin activado por proyecto)
+
+Comprueba la decisión [0014](../docs/decisions/0014-project-scoped-plugin.md): que la skill llega a través de un plugin activado **solo en este proyecto**, y que no aparece en ningún otro.
+
+**Qué cambia respecto a la fase 1**
+
+- El proyecto de prueba ya no tiene skills propias: se borran `.agents/` y `.claude/skills/`.
+- Tiene dos ficheros que activan el plugin `craft-ia-pilot` del marketplace `craft-ia`, que es este repo:
+  - `.claude/settings.json`, para Claude Code.
+  - `.github/copilot/settings.json`, para Copilot.
+- El plugin está en [`pilot/plugin/`](plugin/), y el marketplace en `.claude-plugin/` y `.github/plugin/` de la raíz de este repo.
+- La skill del plugin tiene sus propios códigos de control. Si aparecen los de la fase 1, la skill no viene del plugin.
+
+**Preparación (una vez)**
+
+Crea el proyecto de prueba de la fase 2 desde la raíz de craft-ia:
+```
+./pilot/setup.sh --plugin
+```
+Se crea en `~/craft-ia-pilot-plugin`. Para el C6, crea también una carpeta que no tenga nada del kit:
+```
+mkdir -p ~/craft-ia-neutral && cd ~/craft-ia-neutral && git init -q
+```
+
+**Para cada herramienta**
+
+1. Abre `~/craft-ia-pilot-plugin` en el IDE, o entra en la carpeta desde el terminal. Si te pregunta si confías en la carpeta, o si quieres instalar el marketplace o el plugin, acepta y **apunta exactamente qué te ha pedido**: es parte de lo que medimos.
+2. **Solo en Claude Code:** si avisa de que el plugin está activado pero no instalado, ejecuta en el terminal, dentro de la carpeta:
+   ```
+   claude plugin install craft-ia-pilot@craft-ia --scope project
+   ```
+3. Conversación nueva → **C2**. Tiene que aparecer la skill del plugin (en Claude Code se llama `craft-ia-pilot:testing`).
+4. Conversación nueva → **C3**.
+5. Vuelve al estado inicial (`git reset --hard -q && git clean -fdq`), conversación nueva → **C5**.
+6. Abre `~/craft-ia-neutral`, conversación nueva → **C6**. La skill del plugin **no** tiene que aparecer.
+7. Apunta en [`results.md`](results.md) los resultados, lo que te pidió la herramienta para activar el plugin, la versión y el modelo.
+
+Si una herramienta no activa el plugin con el fichero del repo, **no lo instales a nivel de usuario** para que funcione: apúntalo como ❌. Es justo lo que queremos averiguar.
 - **Fase 4: proyecto real.** Un repo de un colaborador con una tarea real.
 
 ## Qué hacer con los resultados

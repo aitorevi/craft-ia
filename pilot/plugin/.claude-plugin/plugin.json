@@ -1,0 +1,8 @@
+{
+  "name": "craft-ia-pilot",
+  "version": "0.1.0",
+  "description": "Test plugin for the craft-ia compatibility pilot. Not for real projects.",
+  "author": {
+    "name": "craft-ia"
+  }
+}

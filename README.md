@@ -48,6 +48,8 @@ Las decisiones importantes del kit, con su contexto y su porqué, están en [`do
 ```
 craft-ia/
 ├── AGENTS.md                 # instrucciones para la IA que trabaje en este repo
+├── .claude-plugin/           # marketplace de plugins para Claude Code
+├── .github/plugin/           # marketplace de plugins para Copilot
 ├── core/                     # capa 1: agnóstica
 │   ├── principles.md
 │   ├── rules/
@@ -69,7 +71,9 @@ craft-ia/
     ├── README.md             # plan de la prueba
     ├── results.md            # qué está probado y qué no
     ├── setup.sh              # crea el proyecto de prueba fuera de este repo
-    └── sandbox/              # proyecto de prueba
+    ├── sandbox/              # proyecto de prueba
+    ├── plugin/               # plugin de prueba (fase 2)
+    └── phase2/               # ficheros que activan el plugin en el proyecto (fase 2)
 ```
 
 ## Principios de diseño del kit

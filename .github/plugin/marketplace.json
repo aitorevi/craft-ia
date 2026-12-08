@@ -1,0 +1,14 @@
+{
+  "name": "craft-ia",
+  "owner": {
+    "name": "craft-ia"
+  },
+  "plugins": [
+    {
+      "name": "craft-ia-pilot",
+      "description": "Test plugin for the craft-ia compatibility pilot. Not for real projects.",
+      "version": "0.1.0",
+      "source": "./pilot/plugin"
+    }
+  ]
+}

@@ -19,4 +19,5 @@ craft-ia is the company's reference kit for developing software with AI. Read `R
 - Keep what is always loaded short; details go in skills or linked documents.
 - If you change the structure, update the tree in `README.md`.
 - Record every significant decision in `docs/decisions/` using its template, and add it to the index. Never edit an accepted decision: write a new one that supersedes it.
-- `pilot/sandbox/` is a throwaway test project for checking AI tools. It is not part of the kit, and its pilot markers must stay unique to it.
+- `pilot/` (sandbox, plugin and phase 2 settings) is a throwaway test setup for checking AI tools. It is not part of the kit, and its pilot markers must stay unique to it.
+- `.claude-plugin/` and `.github/plugin/` at the root make this repository a plugin marketplace. Both `marketplace.json` files must list the same plugins.
