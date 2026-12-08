@@ -76,7 +76,9 @@ Cada check va en una conversación nueva para que lo que la IA cargó en uno no 
 
 - **Fase 1b (opcional):** borra del `AGENTS.md` de prueba la línea `Before writing or changing tests, use the testing skill.` y repite C3. Sirve para saber si la línea fija ayuda de verdad (decisión [0010](../docs/decisions/0010-rules-as-skills.md)).
 - **Fase 2: plugin activado por proyecto.** Tiene su propio paso a paso, más abajo.
+- **Fase 2b: skills solo en `.agents/skills/`.** Prueba corta, también con su paso a paso más abajo.
 - **Fase 3: el plugin real de la empresa**, cuando exista.
+- **Fase 4: proyecto real.** Un repo de un colaborador con una tarea real.
 
 ## Paso a paso (fase 2: plugin activado por proyecto)
 
@@ -116,7 +118,49 @@ mkdir -p ~/craft-ia-neutral && cd ~/craft-ia-neutral && git init -q
 7. Apunta en [`results.md`](results.md) los resultados, lo que te pidió la herramienta para activar el plugin, la versión y el modelo.
 
 Si una herramienta no activa el plugin con el fichero del repo, **no lo instales a nivel de usuario** para que funcione: apúntalo como ❌. Es justo lo que queremos averiguar.
-- **Fase 4: proyecto real.** Un repo de un colaborador con una tarea real.
+
+## Paso a paso (fase 2b: skills solo en `.agents/skills/`)
+
+Prueba corta antes de decidir cómo llega el kit a Copilot, ya que en Rider el plugin se activa en todos los proyectos (hallazgo 16 de [`results.md`](results.md)).
+
+**Qué queremos saber**
+
+La idea es que Copilot reciba las skills copiadas dentro del repo, y Claude Code a través de su plugin. Si las copias del repo van solo en `.agents/skills/`:
+
+- Copilot tiene que verlas. En la fase 1 la skill estaba en dos carpetas (`.agents/skills/` y `.claude/skills/`) y no sabemos cuál leyó cada herramienta.
+- Claude Code **no** tiene que verlas, porque no lee `.agents/`. Así, con el plugin, no tendría cada skill dos veces.
+
+**Qué cambia respecto a la fase 1**
+
+- La skill `testing` está solo en `.agents/skills/`. No hay carpeta `.claude/`.
+- La skill y sus códigos de control son los de la fase 1 (`CRAFT-IA-SKILL-OK-3M8`).
+
+**Preparación (una vez)**
+
+1. Desinstala el plugin de prueba de Copilot, para que no se mezcle con la skill del repo (las dos se llaman `testing`):
+   ```
+   copilot plugin uninstall craft-ia-pilot@craft-ia
+   ```
+   Comprueba que ya no está. Este comando no tiene que mostrar nada:
+   ```
+   ls -R ~/.copilot/installed-plugins | grep craft-ia
+   ```
+2. Crea el proyecto de prueba desde la raíz de craft-ia:
+   ```
+   ./pilot/setup.sh --agents-only
+   ```
+   Se crea en `~/craft-ia-pilot-agents`.
+
+**Para cada herramienta**
+
+| Herramienta | Qué haces | Está bien si… |
+|---|---|---|
+| Copilot · Rider | Conversación nueva → **C2**. Después, conversación nueva → **C5** | Aparece `testing` en la lista, y en C5 aparece `CRAFT-IA-SKILL-OK-3M8` o el comentario en el fichero de test |
+| Copilot · VS Code | Conversación nueva → **C2** | Aparece `testing` en la lista |
+| Copilot CLI | `copilot` dentro de la carpeta → **C2** | Aparece `testing` en la lista |
+| Claude Code | `claude` dentro de la carpeta → **C2** | **No** aparece `testing` en la lista |
+
+Empieza por Rider: es el que decide. Apunta los resultados en [`results.md`](results.md), con la versión y el modelo.
 
 ## Qué hacer con los resultados
 

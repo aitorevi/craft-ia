@@ -40,6 +40,17 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 6 | Gemini Code Assist · VS Code | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 | 7 | Gemini Code Assist · JetBrains | ⏸️ | ⏸️ | ⏸️ | ⏸️ |
 
+## Fase 2b: skills solo en `.agents/skills/`
+
+Prueba corta para decidir cómo llega el kit a Copilot (hallazgo 16). En Claude Code, el resultado bueno es que **no** vea la skill.
+
+| # | Combinación | C2 Ve la skill | C5 Usa la skill si se le pide |
+|---|---|---|---|
+| 1 | Copilot · JetBrains | ⬜ | ⬜ |
+| 2 | Copilot · VS Code | ⬜ | ➖ |
+| 3 | Copilot CLI | ⬜ | ➖ |
+| 4 | Claude Code (bien = no la ve) | ⬜ | ➖ |
+
 ## Hallazgos
 
 Lo que vamos aprendiendo y que afecta a las decisiones del kit.

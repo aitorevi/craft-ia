@@ -99,7 +99,7 @@ En construcción.
 - [x] Catálogo de reglas del núcleo (primera versión, por afinar)
 - [x] Registro de decisiones
 - [x] Guía de uso (`docs/usage.md`) y plantillas de los ficheros de cada repo
-- [ ] Prueba de compatibilidad con las herramientas (`pilot/`): fase 1 completa con Copilot y Claude Code; fase 2 (plugin activado por proyecto) lista para empezar; Gemini en pausa (decisión 0013)
+- [ ] Prueba de compatibilidad con las herramientas (`pilot/`): fases 1 y 2 completas con Copilot y Claude Code (en Rider, el plugin de Copilot se activa en todos los proyectos); fase 2b (skills solo en `.agents/skills/`) lista para empezar; Gemini en pausa (decisión 0013)
 - [ ] Principios
 - [ ] Plugin común `craft-ia-core`: skills agnósticas a partir del catálogo
 - [ ] Primer plugin de lenguaje (`craft-ia-<stack>`)

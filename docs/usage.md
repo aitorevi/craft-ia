@@ -112,8 +112,9 @@ Los plugins de lenguaje **no copian las normas**: las citan por su ID y solo añ
 | Copilot (Rider, VS Code y CLI) y Claude Code leen el `AGENTS.md` | ✅ Probado (fase 1) |
 | Usan una skill del repo sin que se lo pidan y aplican sus normas | ✅ Probado (fase 1) |
 | Con el mismo modelo y la misma skill, el resultado es casi igual en todas las herramientas | ✅ Probado (fase 1) |
-| Plugin activado solo en un proyecto, y que no aparece fuera | ⬜ Fase 2 de la prueba |
-| Activación por repo en Copilot para JetBrains | ⬜ Fase 2 de la prueba |
+| Plugin activado solo en un proyecto, y que no aparece fuera | ✅ Claude Code, Copilot CLI y VS Code (fase 2) |
+| Activación por repo en Copilot para JetBrains | ❌ Rider activa el plugin en todos los proyectos (fase 2, hallazgo 16) |
+| Copilot ve las skills con solo `.agents/skills/`, y Claude Code no | ⬜ Fase 2b de la prueba |
 | Plugins `craft-ia-core` y `craft-ia-<stack>` | ⬜ Por construir. Hoy existen el catálogo de normas (`core/rules/`) y un plugin de prueba |
 | Skill de feedback, plantilla de issue y casos de prueba | ⬜ Por montar ([0015](decisions/0015-feedback-loop.md)) |
 | Versionado y gobierno | ⬜ Por decidir |
