@@ -47,4 +47,8 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | Fecha | # | Check | Resultado | Versión de la herramienta | Modelo | Notas |
 |---|---|---|---|---|---|---|
 | 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | Auto | Copilot en Rider. Con "Auto", Copilot elige el modelo en cada conversación |
+| 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | Grok | Copilot en Rider |
+| 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | Gemini | Copilot en Rider |
+| 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | GPT | Copilot en Rider |
+| 2026-12-08 | 1 | C1 | ✅ | Plugin de Copilot 1.13.1-251 | MAI | Copilot en Rider. Con cinco modelos distintos el resultado es el mismo: el C1 depende de la herramienta, no del modelo |
 | 2026-12-08 | 2 | C1 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Copilot en VS Code |
