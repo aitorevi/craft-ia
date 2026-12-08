@@ -34,7 +34,7 @@ Con las skills en `.agents/skills` y `.claude/skills` las ven todas las herramie
 
 - **Gemini Code Assist en JetBrains (IntelliJ, Rider…):** su modo agente no usa Gemini CLI por debajo, así que no está claro qué ficheros de contexto y qué skills lee. Hay que probarlo. Alternativa: usar Gemini CLI desde el terminal del IDE.
 - **Skills en Copilot para JetBrains:** llegaron en preview en febrero de 2026 y hay que activarlas en los ajustes del agente. En la prueba funcionaron (fase 1).
-- **Plugins activados por proyecto en Copilot para JetBrains:** no aparece en la documentación de la activación por repositorio. Se comprueba en la fase 2.
+- **Plugins activados por proyecto en Copilot para JetBrains:** no funciona. Rider usa el plugin en todos los proyectos, aunque el repo no lo active (fase 2, hallazgo 16). Reportado a GitHub ([#2257](https://github.com/microsoft/copilot-intellij-feedback/issues/2257)).
 
 ## Plugins
 
@@ -43,7 +43,7 @@ Cada herramienta tiene su forma de empaquetar un plugin y de activarlo solo en u
 | Herramienta | Empaquetado | Activación por proyecto |
 |---|---|---|
 | Claude Code | `.claude-plugin/` (plugin y marketplace; un repo de GitHub vale como marketplace) | `.claude/settings.json`, con `extraKnownMarketplaces` y `enabledPlugins`. Cada persona lo instala una vez por clon con `claude plugin install <plugin>@<marketplace> --scope project` |
-| Copilot | `.github/plugin/`, con un formato casi igual al de Claude Code | `.github/copilot/settings.json`. Documentado para VS Code, Copilot CLI y la app de Copilot; en JetBrains, por comprobar |
+| Copilot | `.github/plugin/`, con un formato casi igual al de Claude Code | `.github/copilot/settings.json`. Documentado para VS Code, Copilot CLI y la app de Copilot. En JetBrains no se respeta (hallazgo 16) |
 | Gemini CLI | Extensiones de Gemini CLI | Por estudiar (Gemini en pausa, decisión 0013) |
 | Resto | — | Copiar las skills al repo (`.agents/skills`) |
 
