@@ -39,6 +39,12 @@ Nada específico de un colaborador entra en este repo. Las capas 3 y 4 viven sie
 - Los nombres de ficheros y carpetas, también en inglés.
 - La documentación para personas (los `README.md`, `docs/` y los resultados de la prueba) está en **español**.
 
+## Cómo se usa
+
+La guía completa está en [`docs/usage.md`](docs/usage.md): cómo se adopta el kit en un repo, qué hace cada persona, el día a día, qué hacer cuando la IA falla y cómo se mantiene el kit.
+
+En resumen: craft-ia publica un plugin común (`craft-ia-core`) y uno por lenguaje (`craft-ia-<stack>`). Cada repo los activa solo para sí mismo y añade unos pocos ficheros a partir de [`templates/repository/`](templates/repository/).
+
 ## Decisiones
 
 Las decisiones importantes del kit, con su contexto y su porqué, están en [`docs/decisions/`](docs/decisions/README.md). Antes de cambiar algo de fondo, consúltalas; si una decisión cambia, se escribe una nueva que la sustituye.
@@ -62,10 +68,11 @@ craft-ia/
 │       ├── examples/
 │       └── enforcement/
 ├── templates/                # capas 3 y 4: se copian al repo del colaborador
-│   ├── collaborator/
-│   └── repository/
-├── adapters/                 # generan los ficheros que lee cada herramienta
+│   ├── collaborator/         # → .craft-ia/collaborator.md
+│   └── repository/           # AGENTS.md, CLAUDE.md y los ficheros que activan los plugins
+├── adapters/                 # qué lee cada herramienta y cómo se activan los plugins
 ├── docs/
+│   ├── usage.md              # guía de uso del kit
 │   └── decisions/            # decisiones y su porqué
 └── pilot/                    # prueba de compatibilidad con las herramientas
     ├── README.md             # plan de la prueba
@@ -91,9 +98,10 @@ En construcción.
 - [x] Estructura base y formato de reglas
 - [x] Catálogo de reglas del núcleo (primera versión, por afinar)
 - [x] Registro de decisiones
-- [ ] Prueba de compatibilidad con las herramientas (`pilot/`): fase 1 completa con Copilot y Claude Code; Gemini en pausa (decisión 0013)
+- [x] Guía de uso (`docs/usage.md`) y plantillas de los ficheros de cada repo
+- [ ] Prueba de compatibilidad con las herramientas (`pilot/`): fase 1 completa con Copilot y Claude Code; fase 2 (plugin activado por proyecto) lista para empezar; Gemini en pausa (decisión 0013)
 - [ ] Principios
-- [ ] Skills agnósticas
-- [ ] Primer pack de stack
-- [ ] Adaptadores y sincronización con los repos
+- [ ] Plugin común `craft-ia-core`: skills agnósticas a partir del catálogo
+- [ ] Primer plugin de lenguaje (`craft-ia-<stack>`)
+- [ ] Ciclo de mejora: skill de feedback, plantilla de issue y casos de prueba (decisión 0015)
 - [ ] Gobierno: mantenimiento, propuestas de cambio y versionado

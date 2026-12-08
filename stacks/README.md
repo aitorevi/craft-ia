@@ -4,6 +4,8 @@ Un pack traduce las reglas del núcleo a un lenguaje o stack concreto. Son opcio
 
 Para crear uno, copia `_template/` a `stacks/<stack>/` (por ejemplo `dotnet`, `java` o `typescript`).
 
+Cada pack se publica como un plugin propio, `craft-ia-<stack>`, que los repos de ese lenguaje activan junto a `craft-ia-core` (decisión 0014). El pack no repite las normas del núcleo: las cita por su ID y solo añade cómo se aplican en su lenguaje.
+
 ## Contenido
 
 Todo en inglés, porque lo lee la IA, salvo los `README.md`.

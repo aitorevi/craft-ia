@@ -47,4 +47,4 @@ Cada herramienta tiene su forma de empaquetar un plugin y de activarlo solo en u
 | Gemini CLI | Extensiones de Gemini CLI | Por estudiar (Gemini en pausa, decisión 0013) |
 | Resto | — | Copiar las skills al repo (`.agents/skills`) |
 
-Enfoque elegido (decisión 0014): un único plugin de empresa, activado por proyecto con el fichero de ajustes de cada herramienta. Nada del kit se instala a nivel de usuario. En cada repo, además, lo mínimo: un `AGENTS.md` corto con lo propio del colaborador y las normas obligatorias, un `CLAUDE.md` que lo importa y la configuración de los linters.
+Enfoque elegido (decisión 0014): craft-ia es el marketplace y publica un plugin común (`craft-ia-core`) y uno por lenguaje (`craft-ia-<stack>`). Cada repo activa el común más el de sus lenguajes, con el fichero de ajustes de cada herramienta. Nada del kit se instala a nivel de usuario. En cada repo, además, lo mínimo: un `AGENTS.md` corto, un `CLAUDE.md` que lo importa, `.craft-ia/collaborator.md` y la configuración de los linters. Las plantillas están en `templates/repository/` y la guía completa en [`docs/usage.md`](../docs/usage.md).

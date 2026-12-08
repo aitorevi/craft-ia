@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "craft-ia": {
+      "source": {
+        "source": "github",
+        "repo": "aitorevi/craft-ia"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "craft-ia-core@craft-ia": true,
+    "craft-ia-<stack>@craft-ia": true
+  }
+}

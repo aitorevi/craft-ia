@@ -25,11 +25,13 @@ Registro de las decisiones importantes del kit y de por qué se tomaron. Sirve p
 | [0011](0011-skill-folders.md) | Skills en `.agents/skills` y `.claude/skills` | Sustituida por 0014 | 2026-12-08 |
 | [0012](0012-target-tools-and-pilot.md) | Herramientas objetivo y prueba previa | Aceptada (Gemini en pausa por 0013) | 2026-12-08 |
 | [0013](0013-gemini-paused.md) | Gemini en pausa hasta tener licencias de Gemini Code Assist | Aceptada | 2026-12-08 |
-| [0014](0014-project-scoped-plugin.md) | Plugin de empresa activado por proyecto, nunca a nivel de usuario | Propuesta | 2026-12-08 |
+| [0014](0014-project-scoped-plugin.md) | Plugins de empresa activados por proyecto: uno común y uno por lenguaje | Propuesta | 2026-12-08 |
+| [0015](0015-feedback-loop.md) | Ciclo de mejora del kit a partir de lo que falla | Aceptada | 2026-12-08 |
 
 ## Pendiente de decidir
 
-- Cómo se crea el `AGENTS.md` de cada repo y los ficheros que activan el plugin (plantillas, script o ambos).
+- Construir los plugins `craft-ia-core` y `craft-ia-<stack>` a partir de `core/` y `stacks/` (0014).
+- Montar el ciclo de mejora: skill de feedback, plantilla de issue y casos de prueba (0015).
 - Gobierno: quién mantiene el kit, cómo se proponen cambios y cómo se versiona.
 - Revisión de las normas con el equipo: cuáles se quedan, cuáles cambian, cuáles se dividen y cuáles son obligatorias.
 - Contenido de los principios (`core/principles.md`).
