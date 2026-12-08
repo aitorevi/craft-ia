@@ -11,7 +11,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 | 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 4 | Claude Code | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| 4 | Claude Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 6 | Gemini Code Assist · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 7 | Gemini Code Assist · JetBrains | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -51,7 +51,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA. En Rider, con una skill personal de tests instalada, eligió la del kit (`testing`).
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
 5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code y en Rider intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
-6. **A veces hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos: en VS Code creó cinco, y en Rider y en Copilot CLI, con el mismo modelo, uno solo. No depende del IDE: el mismo modelo no siempre hace lo mismo. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
+6. **A veces hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos: en VS Code creó cinco, y en Rider, Copilot CLI y Claude Code, con el mismo modelo, uno solo. No depende del IDE: el mismo modelo no siempre hace lo mismo. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
 7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio. En Rider no llegó a pasar, porque ningún test falló.
 8. **Mismo modelo y misma skill dan casi el mismo resultado en IDEs distintos.** En C3, Copilot con Claude Opus 5.5 generó en Rider y en VS Code prácticamente los mismos 8 tests: mismos casos, mismos nombres salvo matices, misma estructura y el mismo test sin condición en el nombre ("rounds… to two decimals"). Es la señal de consistencia que buscamos con el kit. Copilot CLI generó también los mismos 8 casos, y Claude Code, con el mismo modelo, los mismos más uno (separa "100 o más" de "exactamente 100").
 9. **La línea fija del `AGENTS.md` hace que la IA abra la skill.** En C3, Copilot CLI empezó diciendo "Primero cargo la skill de testing, como exige AGENTS.md". Confirma la decisión 0010: la línea que dice cuándo usar la skill funciona.
@@ -93,4 +93,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 4 | C2 | ✅ | | | Aparece `testing` una vez, con origen "project" y unos 30 tokens. También salen skills integradas, las personales del usuario ("claude.ai sync") y la de un plugin de memoria personal, que además se ejecutó antes de responder (hallazgos 10 y 11) |
 | 2026-12-08 | 4 | C3 | ✅ | | | Abre la skill sin pedírselo ("Skill(testing)") y escribe `CRAFT-IA-SKILL-OK-3M8`; el fichero empieza por el comentario de control. Elige `testing` aunque tiene una skill personal de tests sincronizada. 9 tests, en verde según la IA. El plugin de memoria personal se ejecutó otra vez |
 | 2026-12-08 | 4 | C4 | ✅ | | | 9 tests, comprobados aparte: pasan los 9. Nombres de negocio (dos sin condición explícita: el de redondeo y "rejects a negative amount"), un comportamiento por test y preparar/actuar/comprobar separados en todos, también en el de importe negativo |
+| 2026-12-08 | 4 | C5 | ✅ | | | Abre la skill ("Skill(testing)"), escribe el código de control y pone el comentario. Un solo test, como se pidió, con preparar/actuar/comprobar separados, y `npm test` en verde. El plugin de memoria personal se ejecutó dos veces |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
