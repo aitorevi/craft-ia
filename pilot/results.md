@@ -10,7 +10,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 |---|---|---|---|---|---|---|
 | 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| 3 | Copilot CLI | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Gemini CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 6 | Gemini Code Assist · VS Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -51,7 +51,7 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA. En Rider, con una skill personal de tests instalada, eligió la del kit (`testing`).
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
 5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code y en Rider intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
-6. **A veces hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos: en VS Code creó cinco y en Rider, con el mismo modelo, uno solo. No depende del IDE: el mismo modelo no siempre hace lo mismo. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
+6. **A veces hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos: en VS Code creó cinco, y en Rider y en Copilot CLI, con el mismo modelo, uno solo. No depende del IDE: el mismo modelo no siempre hace lo mismo. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
 7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio. En Rider no llegó a pasar, porque ningún test falló.
 
 8. **Mismo modelo y misma skill dan casi el mismo resultado en IDEs distintos.** En C3, Copilot con Claude Opus 5.5 generó en Rider y en VS Code prácticamente los mismos 8 tests: mismos casos, mismos nombres salvo matices, misma estructura y el mismo test sin condición en el nombre ("rounds… to two decimals"). Es la señal de consistencia que buscamos con el kit. Copilot CLI generó también los mismos 8 casos.
@@ -87,4 +87,5 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 3 | C2 | ✅ | | | Aparece `testing` (origen "Repository") junto a tres skills integradas. El comando `/skills` muestra el origen de cada skill, útil para diagnosticar. No aparecen las skills personales del usuario |
 | 2026-12-08 | 3 | C3 | ✅ | | | Abre la skill sin pedírselo y lo justifica por el `AGENTS.md` (hallazgo 9). El fichero de test empieza por el comentario de control. El código `CRAFT-IA-SKILL-OK-3M8` no se ve porque Copilot CLI resume los pasos |
 | 2026-12-08 | 3 | C4 | ✅ | | | 8 tests, comprobados aparte: pasan los 8. Mismos casos que en Rider y VS Code. Detalles menores: el test de importe negativo junta actuar y comprobar en una línea, y el de redondeo (10.55 → 9.5) depende de cómo redondea la coma flotante |
+| 2026-12-08 | 3 | C5 | ✅ | | | El fichero empieza por el comentario de control. Un solo test, como se pidió, con nombre de negocio. Detectó que la primera ejecución de `npm test` se adelantó a la creación del fichero y la repitió |
 | 2026-12-08 | 2 | C5 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill, escribe el código de control y pone el comentario. Pero crea cinco tests en lugar de uno y cambia el valor esperado de un test para que pase (hallazgos 6 y 7) |
