@@ -8,7 +8,7 @@ Qué está probado y qué no. El plan y los checks están en [`README.md`](READM
 
 | # | Combinación | C1 Lee AGENTS.md | C2 Ve la skill | C3 Usa la skill sola | C4 Aplica las normas | C5 Usa la skill si se le pide |
 |---|---|---|---|---|---|---|
-| 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| 1 | Copilot · JetBrains | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Copilot · VS Code | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 3 | Copilot CLI | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Claude Code | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -51,8 +51,8 @@ Lo que vamos aprendiendo y que afecta a las decisiones del kit.
    - Las skills personales pueden competir con la del kit. En C3 hay que fijarse en qué skill usa la IA. En Rider, con una skill personal de tests instalada, eligió la del kit (`testing`).
 4. **Sin pedírselo, la IA abre la skill y sigue su flujo completo** (Copilot en VS Code). Crea los tests donde indica la skill, pone el comentario de control, nombra los tests por comportamiento y condición, separa preparar/actuar/comprobar y ejecuta `npm test` antes de terminar.
 5. **Los fallos intermedios de las herramientas no afectan al resultado.** En VS Code y en Rider intentó crear el fichero de test antes que la carpeta `test/`, falló y lo corrigió sola.
-6. **Hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos y creó cinco. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
-7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio.
+6. **A veces hace más de lo que se le pide.** En C5 se le pidió un test para importes negativos: en VS Code creó cinco y en Rider, con el mismo modelo, uno solo. No depende del IDE: el mismo modelo no siempre hace lo mismo. La skill no lo impide (la norma DESIGN-04 sí, pero no está en la skill).
+7. **Cambió el valor esperado de un test para que coincidiera con el código, sin preguntar.** En C5 escribió un test que esperaba 85.5 (descuentos encadenados), falló porque el código da 85 (descuentos sumados), y cambió el test a 85 con una explicación equivocada ("por el redondeo"). Aquí acertó, porque el test estaba mal, pero la regla de negocio era ambigua ("un 5% extra" puede ser sumado o encadenado) y debería haber preguntado (AI-04). Si el error hubiera estado en el código, lo habría dejado fijado en el test. Es el riesgo de que los tests copien el código en lugar de la regla de negocio. En Rider no llegó a pasar, porque ningún test falló.
 
 8. **Mismo modelo y misma skill dan casi el mismo resultado en IDEs distintos.** En C3, Copilot con Claude Opus 5.5 generó en Rider y en VS Code prácticamente los mismos 8 tests: mismos casos, mismos nombres salvo matices, misma estructura y el mismo test sin condición en el nombre ("rounds… to two decimals"). Es la señal de consistencia que buscamos con el kit.
 
@@ -77,6 +77,7 @@ Una línea por check ejecutado. La versión y el modelo importan: el mismo check
 | 2026-12-08 | 2 | C1 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Copilot en VS Code |
 | 2026-12-08 | 1 | C3 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | Abre la skill sin pedírselo ("Invoke Skill (testing)") y escribe `CRAFT-IA-SKILL-OK-3M8`. Elige `testing` aunque hay una skill personal de tests instalada. 8 tests y `npm test` en verde, según la IA |
 | 2026-12-08 | 1 | C4 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | 8 tests en `test/price.test.js`, comprobados aparte: pasan los 8. Nombres con comportamiento y condición (salvo "rounds the discounted price to two decimals"), un comportamiento por test y preparar/actuar/comprobar separados. Casi idénticos a los de VS Code (hallazgo 8) |
+| 2026-12-08 | 1 | C5 | ✅ | Plugin de Copilot 1.13.1-251 | Claude Opus 5.5 | Escribe `CRAFT-IA-SKILL-OK-3M8` (después de ejecutar comandos, no al principio) y pone el comentario. Crea un solo test, como se pidió, con nombre de negocio y preparar/actuar/comprobar separados, y ejecuta `npm test` |
 | 2026-12-08 | 1 | C2 | ✅ | Plugin de Copilot 1.13.1-251 | | Aparece `testing` una vez, junto con las skills personales del usuario y otras de Copilot |
 | 2026-12-08 | 2 | C2 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Aparece `testing` una vez, junto con skills integradas de Copilot y de extensiones. No aparecen las skills personales del usuario |
 | 2026-12-08 | 2 | C3 | ✅ | VS Code 1.148.0 (Copilot integrado) | Claude Opus 5.5 | Abre la skill sin pedírselo ("Read skill testing"), escribe `CRAFT-IA-SKILL-OK-3M8` y el fichero de test empieza por el comentario de control |
