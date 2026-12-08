@@ -37,7 +37,11 @@ Nada específico de un colaborador entra en este repo. Las capas 3 y 4 viven sie
 
 - Todo lo que lee la IA está en **inglés**: reglas, skills, plantillas, convenciones, ejemplos y `AGENTS.md`.
 - Los nombres de ficheros y carpetas, también en inglés.
-- Los `README.md` son documentación para personas y están en **español**.
+- La documentación para personas (los `README.md`, `docs/` y los resultados de la prueba) está en **español**.
+
+## Decisiones
+
+Las decisiones importantes del kit, con su contexto y su porqué, están en [`docs/decisions/`](docs/decisions/README.md). Antes de cambiar algo de fondo, consúltalas; si una decisión cambia, se escribe una nueva que la sustituye.
 
 ## Estructura
 
@@ -58,7 +62,14 @@ craft-ia/
 ├── templates/                # capas 3 y 4: se copian al repo del colaborador
 │   ├── collaborator/
 │   └── repository/
-└── adapters/                 # generan los ficheros que lee cada herramienta
+├── adapters/                 # generan los ficheros que lee cada herramienta
+├── docs/
+│   └── decisions/            # decisiones y su porqué
+└── pilot/                    # prueba de compatibilidad con las herramientas
+    ├── README.md             # plan de la prueba
+    ├── results.md            # qué está probado y qué no
+    ├── setup.sh              # crea el proyecto de prueba fuera de este repo
+    └── sandbox/              # proyecto de prueba
 ```
 
 ## Principios de diseño del kit
@@ -75,6 +86,8 @@ En construcción.
 
 - [x] Estructura base y formato de reglas
 - [x] Catálogo de reglas del núcleo (primera versión, por afinar)
+- [x] Registro de decisiones
+- [ ] Prueba de compatibilidad con las herramientas (preparada en `pilot/`, pendiente de ejecutar)
 - [ ] Principios
 - [ ] Skills agnósticas
 - [ ] Primer pack de stack

@@ -8,7 +8,7 @@ craft-ia is the company's reference kit for developing software with AI. Read `R
 
 ## Rules for editing this repository
 
-- Everything an AI reads (rules, skills, templates, conventions, examples and this file) is written in English. `README.md` files are documentation for people and are written in Spanish.
+- Everything an AI reads (rules, skills, templates, conventions, examples, `pilot/sandbox/` and this file) is written in English. Documentation for people (`README.md` files, `docs/` and `pilot/results.md`) is written in Spanish.
 - All file and folder names are in English.
 - `core/` is stack-agnostic: do not mention languages, frameworks, libraries or tools. Examples use pseudocode.
 - Anything specific to a language goes in `stacks/<stack>/`.
@@ -18,3 +18,5 @@ craft-ia is the company's reference kit for developing software with AI. Read `R
 - Skills and stack packs refer to rules by ID instead of repeating them.
 - Keep what is always loaded short; details go in skills or linked documents.
 - If you change the structure, update the tree in `README.md`.
+- Record every significant decision in `docs/decisions/` using its template, and add it to the index. Never edit an accepted decision: write a new one that supersedes it.
+- `pilot/sandbox/` is a throwaway test project for checking AI tools. It is not part of the kit, and its pilot markers must stay unique to it.
